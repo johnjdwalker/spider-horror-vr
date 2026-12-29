@@ -32,6 +32,16 @@ asks about USB debugging, and install the file with [SideQuest](https://sideques
 | Left Y | Move down the menu |
 | Left trigger | Press the chosen line |
 
+## Play with friends
+
+Up to 5 people can play together over the internet. Everyone needs the newest version of the game.
+
+1. One person presses **left X**, then chooses **Play with friends** and **Start a lobby**. A 4 digit code shows up.
+2. Everyone else chooses **Play with friends**, then **Join with a code**, puts in the 4 numbers and chooses **Join**.
+
+You see each other, and share the fuses, the exit and the spider. If the spider catches you, you wake up in the
+starting room and your friends keep going. There's no voice chat yet.
+
 ## Levels and looks
 
 You earn XP for fuses, batteries, scaring the spider off and escaping, up to level 1000. Levels unlock flashlight
