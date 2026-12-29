@@ -3,15 +3,15 @@
 A VR horror game for Meta Quest 3S, made in Unity. Find three fuses in the dark, open the exit and get out.
 The spider can't move while your flashlight is on it.
 
-## Install it
-
-A Quest can't install a downloaded game by itself, so you need a computer and a USB-C data cable.
+## Install or update it on the headset
 
 1. Turn on developer mode for the headset in the Meta Horizon phone app.
-2. On the computer, download [HorrorGame.apk](https://github.com/johnjdwalker/spider-horror-vr/raw/main/HorrorGame.apk).
-3. Plug the headset into the computer, put it on and choose **Allow** when it asks about USB debugging.
-4. Install the file with [SideQuest](https://sidequestvr.com) or Meta Quest Developer Hub.
-5. In the headset, open **Library > Unknown Sources > Horror Game**.
+2. In the headset's browser, download [HorrorGame.apk](https://github.com/johnjdwalker/spider-horror-vr/raw/main/HorrorGame.apk).
+3. Open the **Files** app, go to **Downloads**, and open the file with the package installer. It installs the game, or updates it if you already have it. Your level is kept.
+4. Open **Library > Unknown Sources > Horror Game**.
+
+If that doesn't work, use a computer: plug the headset in with a USB-C data cable, choose **Allow** when the headset
+asks about USB debugging, and install the file with [SideQuest](https://sidequestvr.com) or Meta Quest Developer Hub.
 
 ## Controls
 
@@ -21,4 +21,12 @@ A Quest can't install a downloaded game by itself, so you need a computer and a 
 | Right stick | Turn |
 | Right A | Jump |
 | Right B | Flashlight on or off |
-| Grip, either hand | Take a fuse or battery you're pointing at |
+| Grip, either hand | Take a fuse or battery you're pointing at, or grab a loose thing. Let go to drop or throw it |
+| Left X | Open or close your menu |
+| Left Y | Move down the menu |
+| Left trigger | Press the chosen line |
+
+## Levels and looks
+
+You earn XP for fuses, batteries, scaring the spider off and escaping, up to level 1000. Levels unlock flashlight
+colors, gloves and jackets, which you change in the menu. Some looks only unlock with a secret code.
