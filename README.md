@@ -1,5 +1,11 @@
 # Spider Horror VR
 
+[![Download the game](download.svg)](https://github.com/johnjdwalker/spider-horror-vr/raw/main/HorrorGame.apk)
+
+# [⬇ Tap here to download the game (HorrorGame.apk)](https://github.com/johnjdwalker/spider-horror-vr/raw/main/HorrorGame.apk)
+
+For Meta Quest 3S. Open this page in the headset's browser, tap the red button, then follow the install steps below.
+
 A VR horror game for Meta Quest 3S, made in Unity. Find three fuses in the dark, open the exit and get out.
 The spider can't move while your flashlight is on it.
 
