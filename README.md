@@ -46,7 +46,7 @@ asks about USB debugging, and install the file with [SideQuest](https://sideques
 
 ## Play online
 
-Up to 5 people can play together over the internet, also in the sandbox, 8 in Russian roulette and 10 in Be the Monster. Everyone needs the newest version of the game.
+Up to 10 people can play together over the internet, in every mode. Everyone needs the newest version of the game.
 Press **left X** and choose **Play online**.
 
 **Public servers:** choose **Public servers** to see the open ones, with their map and how many people are in them.
@@ -61,6 +61,8 @@ starting room and the others keep going. A server closes when the person who ope
 You also hear each other, louder when you're close. To mute yourself, press the **Microphone** line in the menu.
 To mute somebody else, press **Mute players** on the **Play online** page. The person who started the lobby picks the map.
 
+**Leaderboard:** there's a screen on the wall in every map, and a **Leaderboard** line in the menu. It ranks everyone in the server by the XP they earned since they joined it.
+
 ## Maps
 
 Press **Map** in the menu to pick one: the **Hospital**, the **Backrooms**, the **Office**, the **Forest**, the **Laboratory**, the **City** or the **House**.
@@ -69,7 +71,7 @@ Press **Map** in the menu to pick one: the **Hospital**, the **Backrooms**, the 
 
 - **Cosmetics room:** a small doorway next to the black lockers. Hoodies, pants, sneakers, hats, watches, revolver looks, monster looks and pets are on show. Each needs a level; press **GET** when you have it.
 - **Your locker:** open it with the grip button to see everything you got, and put it on or take it off.
-- **The lever** between the desk and the bed opens a wall. Behind it are the doors to **Russian roulette** and **Be the Monster**. Walk into one and you get your own lobby.
+- **The lever** between the desk and the bed opens a wall. Behind it is the game modes room, with doors to **Russian roulette**, **Be the Monster**, **Sandbox**, **Simon Says** and **Racing**. Walk into one to play it.
 - **Bottles and mugs** break when you throw them, and leave a bubbling green toxic puddle that slows monsters down.
 
 ## Walk or move like Gorilla Tag
@@ -82,7 +84,31 @@ Without arms you can't move this way. If a monster took both, they grow back aft
 
 Get it in the cosmetics room, and it comes along in every mode. It follows you, has moods, and does little things on its own.
 Hold your hand out and squeeze grip to pick it up. It can dangle from your hand, and you can pet it with the other one.
-When it sees a monster it gets scared and holds on to your arm. When you are the monster, it turns into a little spider that bites people and slows them down.
+When it sees a monster it gets scared and holds on to your arm. Let go of it at your shoulder and it sits there. When you are the monster, it turns into a little spider that bites people and slows them down.
+
+## Game modes
+
+Press **left X** and choose **Game modes** to find them all: **Be the Monster**, **Russian roulette**, **Sandbox**, **Simon Says** and **Racing**.
+
+## Racing
+
+Choose **Racing**, then **Play alone**, **Make a public lobby** or **Join any public lobby**. You sit in a kart on a dark track in the woods, and race 5 laps.
+
+- **Right trigger** is the gas. **Left trigger** brakes, and drives backwards when you stand still.
+- Steer with the **left stick**, or take hold of the steering wheel with the grip button and turn it.
+- Finish all 5 laps in under 10 minutes and three cosmetics appear in front of you. Pick one. You keep it.
+- Playing alone you can race against up to 5 bots, or none.
+
+## Simon Says
+
+Choose **Simon Says**, then **Play alone**, **Make a public lobby** or **Join any public lobby**. There are four pads on the floor: 1, 2, 3 and 4.
+
+- First stand on a pad to pick how hard it gets: **really easy**, **medium**, **hard** or **impossible**.
+- When Simon says a number, get to that pad before the time runs out.
+- Simon also asks for moves: raise your left hand, your right hand or both, duck down, touch your head, put your hands together, hold your arms out, look up, or turn around. The game checks it: a raised hand has to be higher than your head.
+- Careful: if it doesn't start with "Simon says", don't do it.
+- On the harder ones you have to remember more than one number, in the right order.
+- Get one wrong and you're out until the next game. Last through every turn to win XP. Harder is worth more.
 
 ## Sandbox
 
@@ -101,6 +127,7 @@ Someone who dies goes limp, like a ragdoll. You can drag them by an arm, lift th
 
 This is off until you switch it on: press **Rip your limbs off** in the menu. While it's on you have no flashlight, only a faint glow around your hands.
 
+- **A finger:** take hold of a single finger with the grip button of your other hand, and pull it off. All ten come off, one at a time.
 - **A hand:** take hold of it with the grip button of your other hand, and pull.
 - **A whole arm:** take hold of it above the elbow, and pull.
 - **Your head:** take hold of it with both hands, and pull up. Then you wake up again in the starting room.
@@ -114,7 +141,7 @@ Choose **Be the Monster** in the menu, then **Join a public server** or **Make a
 
 Everyone starts in a white padded room. Stand on a gray platform to vote for one of the seven maps. After that you vote once more: **one monster**, **two monsters** (with more than 3 players) or **a shapeshifter**, who looks like one of you. The game picks who it is. As the monster, grab an arm or a head with
 the grip button and pull it off. Press the **Monster** line on that page to pick what you are: the **spider**, the **chainsaw robot**, the **Stalker**, the **deer**, **Dr. Bob**, the **Listener** or the **mimic**. The mimic looks like a player until you pull the right trigger and turn into the skinwalker. As the robot, hold the right trigger and saw. It cuts hands, arms, a leg and heads, but not bodies. Everybody else wins if they get out. The monster
-wins when it has taken everyone's head. Whoever wins, you're all back in the padded room to vote again. To stop, choose **Leave lobby** in the menu.
+wins when it has taken everyone's head. When you die you drop like a ragdoll, and you see your own body fall. Whoever wins, you're all back in the padded room to vote again. To stop, choose **Leave lobby** in the menu.
 
 You can also play it with just your friends: in your lobby, choose **Be the Monster**, then **Turn into the monster**. Between rounds, the
 person who started the lobby can press **Stop and play normally**.
@@ -123,13 +150,13 @@ person who started the lobby can press **Stop and play normally**.
 
 ## Russian roulette
 
-Choose **Russian roulette** in the menu, then **Join a random lobby** or **Make a lobby**. It takes 2 to 8 players around a green table.
+Choose **Russian roulette** in the menu, then **Join a random lobby** or **Make a lobby**. It takes 2 to 10 players around a green table.
 
 - Everybody gets a chair and stays in it. To get up, press **left X** and choose **Leave lobby**.
 - The game picks a player at random. If it's you, pick the revolver up off the table with the grip button, point it at yourself or at a friend, and pull the right trigger.
 - The drum is spun before every shot, so each shot is random: one in six is live. If you shoot at a friend and it's a blank, you have to point it at yourself and risk it. If that's a blank too, somebody else gets a turn.
 - Don't wait too long: if you never pull the trigger, you're out.
-- Whoever gets the live shot gets their head blown off, and watches from their chair until the next round. The last one left wins.
+- Whoever gets the live shot gets their head blown off and drops like a ragdoll. They look on from behind their chair, and are back at the table when the next round starts. The last one left wins.
 
 ## Levels and looks
 
