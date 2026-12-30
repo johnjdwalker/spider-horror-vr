@@ -31,7 +31,7 @@ asks about USB debugging, and install the file with [SideQuest](https://sideques
 | --- | --- |
 | Left stick | Walk. Press it in and hold it to run |
 | Right stick | Turn |
-| Right A | Jump |
+| Right A | Jump, or grow back what you pulled off |
 | Right B | Flashlight on or off |
 | Grip, either hand | Take a fuse or battery you're pointing at, or grab a loose thing. Let go to drop or throw it. Also pulls the lever, opens the locker and picks up the revolver |
 | Right trigger | Fire the revolver, or run the robot's chainsaw |
@@ -62,7 +62,7 @@ Press **Map** in the menu to pick one: the **Hospital**, the **Backrooms**, the 
 
 ## In the Hospital's starting room
 
-- **Cosmetics room:** a small doorway next to the black lockers. Hats, watches, revolver looks and monster looks are on show. Each needs a level; press **GET** when you have it.
+- **Cosmetics room:** a small doorway next to the black lockers. Hoodies, pants, sneakers, hats, watches, revolver looks and monster looks are on show. Each needs a level; press **GET** when you have it.
 - **Your locker:** open it with the grip button to see everything you got, and put it on or take it off.
 - **The lever** between the desk and the bed opens a wall. Behind it are the doors to **Russian roulette** and **Be the Monster**. Walk into one and you get your own lobby.
 - **Bottles and mugs** break when you throw them, and leave a bubbling green toxic puddle that slows monsters down.
@@ -72,13 +72,24 @@ Press **Map** in the menu to pick one: the **Hospital**, the **Backrooms**, the 
 Press **Movement** in the menu to switch. In gorilla mode you push yourself off the floor and walls with your hands.
 **Gorilla arms** in the menu changes how long your arms are: long, extra long or short.
 
+## Pull yourself apart
+
+This is off until you switch it on: press **Rip your limbs off** in the menu. While it's on you have no flashlight, only a faint glow around your hands.
+
+- **A hand:** take hold of it with the grip button of your other hand, and pull.
+- **A whole arm:** take hold of it above the elbow, and pull.
+- **Your head:** take hold of it with both hands, and pull up. Then you wake up again in the starting room.
+- **Right A** grows everything back: first the bone, then the inner skin, the outer skin and your clothes.
+
+Your friends see it too. It doesn't work at the Russian roulette table or while you're the monster.
+
 ## Be the Monster
 
 Choose **Be the Monster** in the menu, then **Join a public server** or **Make a public server**. Up to 10 people fit in one.
 
 Everyone starts in a white padded room. Stand on a gray platform to vote for one of the five maps. The map
 with the most votes is played, and the game picks who is the monster. As the monster, grab an arm or a head with
-the grip button and pull it off. To be the **chainsaw robot** instead of the spider, press the **Monster** line on that page; then hold the right trigger and saw. Everybody else wins if they get out. The monster
+the grip button and pull it off. Press the **Monster** line on that page to pick what you are: the **spider**, the **chainsaw robot**, the **Stalker**, the **deer** or **Dr. Bob**. As the robot, hold the right trigger and saw. It cuts hands, arms, a leg and heads, but not bodies. Everybody else wins if they get out. The monster
 wins when it has taken everyone's head. Whoever wins, you're all back in the padded room to vote again. To stop, choose **Leave lobby** in the menu.
 
 You can also play it with just your friends: in your lobby, choose **Be the Monster**, then **Turn into the monster**. Between rounds, the
@@ -99,4 +110,4 @@ Choose **Russian roulette** in the menu, then **Join a random lobby** or **Make 
 ## Levels and looks
 
 You earn XP for fuses, batteries, scaring the spider off and escaping, up to level 1000. Levels unlock flashlight
-colors, gloves and jackets, which you change in the menu, and hats, watches, revolver looks and monster looks from the cosmetics room. Some looks only unlock with a secret code.
+colors, gloves and jackets, which you change in the menu, and hoodies, pants, sneakers, hats, watches, revolver looks and monster looks from the cosmetics room. Monster looks work on every monster you can play as. Some looks only unlock with a secret code.
