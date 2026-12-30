@@ -13,7 +13,12 @@ A VR horror game for Meta Quest 3S, made in Unity. Find four fuses in the dark, 
 - **The deer** walks the forest on its hind legs, with red eyes and a broken neck. When it sees you it looks at you, screeches, and runs at you on all four legs. Run.
 - **Dr. Bob** laughs to himself in his laboratory, among glass tubes with every monster in them. If you get where he can see you, he turns around and comes after you.
 
-The spider, the deer and Dr. Bob never come into the safe room where you start.
+- **The Listener** walks the ruined city. It's blind, but it hears you when you talk into your microphone. Stay quiet near it.
+- **The imposter** is one of the people in the house, and it isn't a player. It copies how you look and says back things it heard. It gets creepier: long nails, then an arm that's far too big. In the end it turns into a pale skinwalker with wide eyes and chases one of you. Squeeze grip on it to find it out before that. Then there's a next one to find.
+
+The monsters never come into the safe room where you start.
+
+**About your microphone:** in the city the game listens to how loud you are. In the house the imposter can play back short bits of what players said. They're only kept in the headset's memory during the round, never saved, and gone when the round ends.
 
 ## Install or update it on the headset
 
@@ -34,14 +39,14 @@ asks about USB debugging, and install the file with [SideQuest](https://sideques
 | Right A | Jump, or grow back what you pulled off |
 | Right B | Flashlight on or off |
 | Grip, either hand | Take a fuse or battery you're pointing at, or grab a loose thing. Let go to drop or throw it. Also pulls the lever, opens the locker and picks up the revolver |
-| Right trigger | Fire the revolver, or run the robot's chainsaw |
+| Right trigger | Fire a gun, run the robot's chainsaw, or change shape as the mimic |
 | Left X | Open or close your menu |
 | Left Y | Move down the menu |
 | Left trigger | Press the chosen line |
 
 ## Play online
 
-Up to 5 people can play together over the internet, 8 in Russian roulette and 10 in Be the Monster. Everyone needs the newest version of the game.
+Up to 5 people can play together over the internet, also in the sandbox, 8 in Russian roulette and 10 in Be the Monster. Everyone needs the newest version of the game.
 Press **left X** and choose **Play online**.
 
 **Public servers:** choose **Public servers** to see the open ones, with their map and how many people are in them.
@@ -58,11 +63,11 @@ To mute somebody else, press **Mute players** on the **Play online** page. The p
 
 ## Maps
 
-Press **Map** in the menu to pick one: the **Hospital**, the **Backrooms**, the **Office**, the **Forest** or the **Laboratory**.
+Press **Map** in the menu to pick one: the **Hospital**, the **Backrooms**, the **Office**, the **Forest**, the **Laboratory**, the **City** or the **House**.
 
 ## In the Hospital's starting room
 
-- **Cosmetics room:** a small doorway next to the black lockers. Hoodies, pants, sneakers, hats, watches, revolver looks and monster looks are on show. Each needs a level; press **GET** when you have it.
+- **Cosmetics room:** a small doorway next to the black lockers. Hoodies, pants, sneakers, hats, watches, revolver looks, monster looks and pets are on show. Each needs a level; press **GET** when you have it.
 - **Your locker:** open it with the grip button to see everything you got, and put it on or take it off.
 - **The lever** between the desk and the bed opens a wall. Behind it are the doors to **Russian roulette** and **Be the Monster**. Walk into one and you get your own lobby.
 - **Bottles and mugs** break when you throw them, and leave a bubbling green toxic puddle that slows monsters down.
@@ -71,6 +76,26 @@ Press **Map** in the menu to pick one: the **Hospital**, the **Backrooms**, the 
 
 Press **Movement** in the menu to switch. In gorilla mode you push yourself off the floor and walls with your hands.
 **Gorilla arms** in the menu changes how long your arms are: long, extra long or short.
+Without arms you can't move this way. If a monster took both, they grow back after 20 seconds.
+
+## Your pet monkey
+
+Get it in the cosmetics room, and it comes along in every mode. It follows you, has moods, and does little things on its own.
+Hold your hand out and squeeze grip to pick it up. It can dangle from your hand, and you can pet it with the other one.
+When it sees a monster it gets scared and holds on to your arm. When you are the monster, it turns into a little spider that bites people and slows them down.
+
+## Sandbox
+
+Choose **Sandbox** in the menu, then **Play alone**, **Make a public lobby** or **Join any public lobby**. You're in a bright test room, and **left X** opens the sandbox menu:
+
+- **Spawn NPC:** somebody who isn't real and just stands there. In a lobby, everyone only sees their own NPCs. Real players can't be hurt here.
+- **Guns:** a revolver, a shotgun or a machine pistol, in your right hand. The right trigger fires.
+- **Monster:** turn into any monster in the game.
+- **Leave** is at the bottom.
+
+Punch an NPC's chest and it opens up: grip the heart and pull it out. Punch the back to see the spine. Anywhere else, on the arms, legs, belly or head, it tears open a red wound and you see the bone. More than three punches is too many for them.
+Grip an arm or the head and pull it off, or grip the body with both hands and pull it in half.
+Someone who dies goes limp, like a ragdoll. You can drag them by an arm, lift them by the body and throw them. Pull hard and the arm comes off.
 
 ## Pull yourself apart
 
@@ -87,9 +112,8 @@ Your friends see it too. It doesn't work at the Russian roulette table or while 
 
 Choose **Be the Monster** in the menu, then **Join a public server** or **Make a public server**. Up to 10 people fit in one.
 
-Everyone starts in a white padded room. Stand on a gray platform to vote for one of the five maps. The map
-with the most votes is played, and the game picks who is the monster. As the monster, grab an arm or a head with
-the grip button and pull it off. Press the **Monster** line on that page to pick what you are: the **spider**, the **chainsaw robot**, the **Stalker**, the **deer** or **Dr. Bob**. As the robot, hold the right trigger and saw. It cuts hands, arms, a leg and heads, but not bodies. Everybody else wins if they get out. The monster
+Everyone starts in a white padded room. Stand on a gray platform to vote for one of the seven maps. After that you vote once more: **one monster**, **two monsters** (with more than 3 players) or **a shapeshifter**, who looks like one of you. The game picks who it is. As the monster, grab an arm or a head with
+the grip button and pull it off. Press the **Monster** line on that page to pick what you are: the **spider**, the **chainsaw robot**, the **Stalker**, the **deer**, **Dr. Bob**, the **Listener** or the **mimic**. The mimic looks like a player until you pull the right trigger and turn into the skinwalker. As the robot, hold the right trigger and saw. It cuts hands, arms, a leg and heads, but not bodies. Everybody else wins if they get out. The monster
 wins when it has taken everyone's head. Whoever wins, you're all back in the padded room to vote again. To stop, choose **Leave lobby** in the menu.
 
 You can also play it with just your friends: in your lobby, choose **Be the Monster**, then **Turn into the monster**. Between rounds, the
@@ -103,9 +127,9 @@ Choose **Russian roulette** in the menu, then **Join a random lobby** or **Make 
 
 - Everybody gets a chair and stays in it. To get up, press **left X** and choose **Leave lobby**.
 - The game picks a player at random. If it's you, pick the revolver up off the table with the grip button, point it at yourself or at a friend, and pull the right trigger.
-- One of the six shots is live. If you shoot at a friend and it's a blank, you have to point it at yourself and risk it.
+- The drum is spun before every shot, so each shot is random: one in six is live. If you shoot at a friend and it's a blank, you have to point it at yourself and risk it. If that's a blank too, somebody else gets a turn.
 - Don't wait too long: if you never pull the trigger, you're out.
-- Whoever gets the live shot goes up in smoke and watches from their chair. The last one left wins.
+- Whoever gets the live shot gets their head blown off, and watches from their chair until the next round. The last one left wins.
 
 ## Levels and looks
 
