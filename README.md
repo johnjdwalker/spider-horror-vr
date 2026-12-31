@@ -77,6 +77,13 @@ Press **Map** in the menu to pick one: the **Hospital**, the **Backrooms**, the 
 
 The **Dungeon** is all stone, torches and old cells. The skeleton waits in his cage, and here you also need **3 bones** to get out.
 
+## Things to find
+
+Two special things lie somewhere on every map, in a new place each round. Everybody can take their own.
+
+- **Night vision goggles** make the dark green and bright. Squeeze the grip next to your eyes to lift them up or put them down.
+- **The health heart** gives you 100% more health. The first time a monster gets you, you didn't die: you wake up in the same spot, and the monster is back where it started.
+
 ## Getting out
 
 The exit needs power. On every map you need **4 fuses** and **4 generators**:
@@ -88,8 +95,9 @@ The exit needs power. On every map you need **4 fuses** and **4 generators**:
 ## In the Hospital's starting room
 
 - **Cosmetics room:** a small doorway next to the black lockers. Hoodies, pants, sneakers, hats, watches, revolver looks, monster looks and pets are on show. Each needs a level; press **GET** when you have it.
+- **Soldier gear and the gorilla hoodie:** on the stands behind the pets. A camouflage jacket with a vest, camouflage pants and a combat helmet, and a hoodie with a green gorilla in a VR headset on it.
 - **Your locker:** open it with the grip button to see everything you got, and put it on or take it off.
-- **The lever** between the desk and the bed opens a wall. Behind it is the game modes room, with doors to **Russian roulette**, **Be the Monster**, **Sandbox**, **Simon Says** and **Racing**. Walk into one to play it.
+- **The lever** between the desk and the bed opens a wall. Behind it is the game modes room, with doors to **Russian roulette**, **Be the Monster**, **Sandbox**, **Simon Says**, **Racing** and **Night Guard**. The sign on a door says **JOIN** when there is a lobby with room, and shows it first when somebody from your server made it. Walk in and you join it. If there is none, you make your own. It works while you are in a server too.
 - **Bottles and mugs** break when you throw them, and leave a bubbling green toxic puddle that slows monsters down.
 
 ## Walk or move like Gorilla Tag
@@ -100,11 +108,11 @@ Without arms you can't move this way. If a monster took both, they grow back aft
 
 ## Your pet monkey
 
-Get it in the cosmetics room, and it comes along in every mode. It wears a little Santa hat, follows you, has moods, and does little things on its own.
+Get it in the cosmetics room, and it comes along in every mode. It has no legs and walks on its hands. It wears a little Santa hat, follows you, has moods, and does little things on its own.
 
 - **Pick it up:** squeeze grip on it. It doesn't have to be close: point your hand at it, squeeze grip, and it jumps to your hand. It dangles from your hand, or sits on it when you turn your palm up.
 - **On your shoulder:** let go of it next to your shoulder and it sits there.
-- **On your head:** let go of it above your head and it stands up there, even on top of your hat.
+- **On your head:** let go of it above your head and it stays up there, even on top of your hat.
 - **Pet it** by stroking its head with your other hand, tickle its tummy to make it laugh, or swing it around until it's dizzy.
 - It has lots of faces: happy, sleepy, sad, scared, laughing, pouting, surprised, shy, winking, thinking, sneezing, proud and more.
 
@@ -112,7 +120,18 @@ Your friends see all of it. When it sees a monster it gets scared and holds on t
 
 ## Game modes
 
-Press **left X** and choose **Game modes** to find them all: **Be the Monster**, **Russian roulette**, **Sandbox**, **Simon Says** and **Racing**.
+Press **left X** and choose **Game modes** to find them all: **Be the Monster**, **Russian roulette**, **Sandbox**, **Simon Says**, **Racing** and **Night Guard**.
+
+## Night Guard
+
+You are the guard in an old playhouse, with friends or with bots, and three broken animatronics walk around at night: **Buttons** the badger, **Miss Quill** the porcupine and **Old Tick** the owl. Stay alive from midnight until 6 AM. There are 5 nights, and each one is faster.
+
+- **Cameras:** press NEXT and LAST on the desk to find out where they are. They hold still while a camera is on them, most of the time.
+- **Doors:** when one stands in a doorway, hit the button next to that door. It goes away after a while. Open the door again, because closed doors eat your power.
+- **Vent:** Old Tick comes through the vent above the screen. Shine your flashlight at him until he leaves.
+- **Power:** turn the crank on the left wall. Without power the doors open and the lights go out.
+
+If one gets you, you watch the rest of the night from the break room. When everybody is out, you try that night again. With one or two players, bots take the other jobs. When you play alone you pick how many bots you want, from 0 to 3.
 
 ## Racing
 
@@ -177,9 +196,10 @@ person who started the lobby can press **Stop and play normally**.
 Choose **Russian roulette** in the menu, then **Join a random lobby** or **Make a lobby**. It takes 2 to 10 players around a green table.
 
 - Everybody gets a chair and stays in it. To get up, press **left X** and choose **Leave lobby**.
-- The game picks a player at random. If it's you, pick the revolver up off the table with the grip button, point it at yourself or at a friend, and pull the right trigger.
-- The drum is spun before every shot, so each shot is random: one in six is live. If you shoot at a friend and it's a blank, you have to point it at yourself and risk it. If that's a blank too, somebody else gets a turn.
-- Don't wait too long: if you never pull the trigger, you're out.
+- The game picks who starts. When it's your turn, pick the revolver up off the table with the grip button, point it at yourself or at a friend, and pull the right trigger.
+- The drum is spun before every shot, so each shot is random: one in six is live.
+- After every shot the revolver goes to the next player around the table, whoever got shot at.
+- Don't wait too long, or the next player gets it.
 - Whoever gets the live shot gets their head blown off and drops like a ragdoll. They look on from behind their chair, and are back at the table when the next round starts. The last one left wins.
 
 ## Levels and looks
