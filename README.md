@@ -6,7 +6,7 @@
 
 For Meta Quest 3S. Open this page in the headset's browser, tap the red button, then follow the install steps below.
 
-A VR horror game for Meta Quest 3S, made in Unity. Find four fuses in the dark, open the exit and get out.
+A VR horror game for Meta Quest 3S, made in Unity. Find four fuses in the dark, start four generators, open the exit and get out.
 
 - **The spider** can't move while your flashlight is on it.
 - **The Stalker** is a pale ghost in a white dress. Your light doesn't stop her. Face her and switch your flashlight off and on, again and again, until she goes away.
@@ -15,8 +15,12 @@ A VR horror game for Meta Quest 3S, made in Unity. Find four fuses in the dark, 
 
 - **The Listener** walks the ruined city. It's blind, but it hears you when you talk into your microphone. Stay quiet near it.
 - **The imposter** is one of the people in the house, and it isn't a player. It copies how you look and says back things it heard. It gets creepier: long nails, then an arm that's far too big. In the end it turns into a pale skinwalker with wide eyes and chases one of you. Squeeze grip on it to find it out before that. Then there's a next one to find.
+- **The Mannequin** only moves while nobody is looking at it. Look away and it comes closer. With friends, take turns watching it. Stare at it long enough and it gives up for a while. You meet it in Normal City, the Hospital, the Backrooms and the Office.
+- **The skeleton** is locked in a cage in the middle of the Dungeon. Your first fuse or generator opens the cage. From then on he always knows where you are and comes for you, and he gets a little faster with everything you find.
 
 The monsters never come into the safe room where you start.
+
+**Scared of spiders?** Press **left X** and switch on **Arachnophobia mode**. Every spider turns into a purple slime blob, the cobwebs are gone, and the game doesn't say the word anymore. It only changes what you see, so your friends can keep theirs off.
 
 **About your microphone:** in the city the game listens to how loud you are. In the house the imposter can play back short bits of what players said. They're only kept in the headset's memory during the round, never saved, and gone when the round ends.
 
@@ -65,7 +69,19 @@ To mute somebody else, press **Mute players** on the **Play online** page. The p
 
 ## Maps
 
-Press **Map** in the menu to pick one: the **Hospital**, the **Backrooms**, the **Office**, the **Forest**, the **Laboratory**, the **City** or the **House**.
+Press **Map** in the menu to pick one: the **Hospital**, the **Backrooms**, the **Office**, the **Forest**, the **Laboratory**, the **City**, the **House**, **Normal City** or the **Dungeon**.
+
+**Normal City** is clean and quiet. The cars are fine, the lamps are on and the shops are open, but nobody lives there. There are only mannequins.
+
+The **Dungeon** is all stone, torches and old cells. The skeleton waits in his cage, and here you also need **3 bones** to get out.
+
+## Getting out
+
+The exit needs power. On every map you need **4 fuses** and **4 generators**:
+
+- **Fuses:** point your hand at one and squeeze grip.
+- **Generators:** take hold of the crank with the grip button and turn it round and round until the bar is full and the light turns green. A friend can help turn it.
+- **Bones:** only in the Dungeon. Find all 3 and take them like a fuse.
 
 ## In the Hospital's starting room
 
@@ -82,9 +98,15 @@ Without arms you can't move this way. If a monster took both, they grow back aft
 
 ## Your pet monkey
 
-Get it in the cosmetics room, and it comes along in every mode. It follows you, has moods, and does little things on its own.
-Hold your hand out and squeeze grip to pick it up. It can dangle from your hand, and you can pet it with the other one.
-When it sees a monster it gets scared and holds on to your arm. Let go of it at your shoulder and it sits there. When you are the monster, it turns into a little spider that bites people and slows them down.
+Get it in the cosmetics room, and it comes along in every mode. It wears a little Santa hat, follows you, has moods, and does little things on its own.
+
+- **Pick it up:** squeeze grip on it. It doesn't have to be close: point your hand at it, squeeze grip, and it jumps to your hand. It dangles from your hand, or sits on it when you turn your palm up.
+- **On your shoulder:** let go of it next to your shoulder and it sits there.
+- **On your head:** let go of it above your head and it stands up there, even on top of your hat.
+- **Pet it** by stroking its head with your other hand, tickle its tummy to make it laugh, or swing it around until it's dizzy.
+- It has lots of faces: happy, sleepy, sad, scared, laughing, pouting, surprised, shy, winking, thinking, sneezing, proud and more.
+
+Your friends see all of it. When it sees a monster it gets scared and holds on to your arm, and goes back afterwards. When you are the monster, it turns into a little spider that bites people and slows them down.
 
 ## Game modes
 
@@ -139,7 +161,7 @@ Your friends see it too. It doesn't work at the Russian roulette table or while 
 
 Choose **Be the Monster** in the menu, then **Join a public server** or **Make a public server**. Up to 10 people fit in one.
 
-Everyone starts in a white padded room. Stand on a gray platform to vote for one of the seven maps. After that you vote once more: **one monster**, **two monsters** (with more than 3 players) or **a shapeshifter**, who looks like one of you. The game picks who it is. As the monster, grab an arm or a head with
+Everyone starts in a white padded room. Stand on a gray platform to vote for one of the nine maps. After that you vote once more: **one monster**, **two monsters** (with more than 3 players) or **a shapeshifter**, who looks like one of you. The game picks who it is. As the monster, grab an arm or a head with
 the grip button and pull it off. Press the **Monster** line on that page to pick what you are: the **spider**, the **chainsaw robot**, the **Stalker**, the **deer**, **Dr. Bob**, the **Listener** or the **mimic**. The mimic looks like a player until you pull the right trigger and turn into the skinwalker. As the robot, hold the right trigger and saw. It cuts hands, arms, a leg and heads, but not bodies. Everybody else wins if they get out. The monster
 wins when it has taken everyone's head. When you die you drop like a ragdoll, and you see your own body fall. Whoever wins, you're all back in the padded room to vote again. To stop, choose **Leave lobby** in the menu.
 
@@ -160,5 +182,5 @@ Choose **Russian roulette** in the menu, then **Join a random lobby** or **Make 
 
 ## Levels and looks
 
-You earn XP for fuses, batteries, scaring the spider off and escaping, up to level 1000. Levels unlock flashlight
+You earn XP for fuses, generators, bones, batteries, scaring the spider off and escaping, up to level 1000. Levels unlock flashlight
 colors, gloves and jackets, which you change in the menu, and hoodies, pants, sneakers, hats, watches, revolver looks and monster looks from the cosmetics room. Monster looks work on every monster you can play as. Some looks only unlock with a secret code.
