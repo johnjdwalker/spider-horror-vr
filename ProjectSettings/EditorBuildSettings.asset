@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/HorrorLevel1.unity
+    guid: b391e43baabeef6438630c68c628a047
+  - enabled: 1
+    path: Assets/Scenes/Backrooms.unity
+    guid: 42af7f1fcea75714986a05dfa15a0282
+  - enabled: 1
+    path: Assets/Scenes/Office.unity
+    guid: a5ab915f5964dd147b625e11003b692a
+  - enabled: 1
+    path: Assets/Scenes/Forest.unity
+    guid: d0c3f6bd9cfd2fc4992f3ecd9d11abb4
+  - enabled: 1
+    path: Assets/Scenes/Laboratory.unity
+    guid: 6e8dd15e3da61a14f907d92baaa19ed9
+  - enabled: 1
+    path: Assets/Scenes/City.unity
+    guid: 9fc47933100606f4dae00beba4179106
+  - enabled: 1
+    path: Assets/Scenes/House.unity
+    guid: 2591fc439ad6c1c42b88e5a08068e52e
+  - enabled: 1
+    path: Assets/Scenes/NormalCity.unity
+    guid: b61e38497ac5cc343970559ea1b7a912
+  - enabled: 1
+    path: Assets/Scenes/Dungeon.unity
+    guid: b2bc1698ecff5f04785c8f95eba20d1b
+  - enabled: 1
+    path: Assets/Scenes/SampleScene.unity
+    guid: 99c9720ab356a0642a771bea13969a05
+  m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 8091713415f80c8468ed8552faa7b342, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 8a63fef379e6cd748adebc9d85e048d6, type: 2}
