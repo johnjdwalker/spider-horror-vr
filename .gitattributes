@@ -1,0 +1,23 @@
+# Keep every file exactly as it is on the PC, so that the backup is an exact copy
+* -text
+
+# Unity's scenes, prefabs and settings: merge them with Unity's own tool (UnityYAMLMerge).
+# Each computer has to be told once where that tool is, otherwise Git merges them like normal text.
+*.unity merge=unityyamlmerge
+*.prefab merge=unityyamlmerge
+*.asset merge=unityyamlmerge
+*.mat merge=unityyamlmerge
+*.anim merge=unityyamlmerge
+*.controller merge=unityyamlmerge
+*.overrideController merge=unityyamlmerge
+*.physicMaterial merge=unityyamlmerge
+*.meta merge=unityyamlmerge
+
+# Pictures, models and sounds can't be merged
+*.png binary
+*.jpg binary
+*.fbx binary
+*.wav binary
+*.apk binary
+
+*.cs diff=csharp
