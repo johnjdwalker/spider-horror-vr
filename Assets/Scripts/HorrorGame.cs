@@ -324,7 +324,7 @@ public class HorrorGame : MonoBehaviour
         Camera view = Camera.main;
         int normal = view.cullingMask;
         CoopLevel.Current.Fall(headless, true);
-        Show(saved ? $"{what}\nBut your health heart still beats..." : $"{what}\nYou wake up {(CoopLevel.Current.Sandbox.Running ? "in one piece" : CoopLevel.Current.Night.Running ? "in the break room" : "in the safe room")}", 5f);
+        Show(saved ? $"{what}\nBut your health heart still beats..." : $"{what}\nYou wake up {(CoopLevel.Current.Sandbox.Running ? "in one piece" : CoopLevel.Current.Night.Running ? "in the break room" : CoopLevel.Current.Survival.Running ? "by the campfire" : "in the safe room")}", 5f);
         yield return null;
         if (saved) Coop.SendSaved();
         yield return new WaitForSeconds(3.6f); // time to see their own body fall
@@ -342,6 +342,7 @@ public class HorrorGame : MonoBehaviour
         else if (CoopLevel.Current.Roulette.Running) CoopLevel.Current.Roulette.PutIn();
         else if (CoopLevel.Current.Simon.Running) CoopLevel.Current.Simon.PutIn();
         else if (CoopLevel.Current.Night.Running) CoopLevel.Current.Night.PutIn();
+        else if (CoopLevel.Current.Survival.Running) CoopLevel.Current.Survival.PutIn();
         else if (CoopLevel.Current.Vote.Running) CoopLevel.Current.Vote.PutIn();
         else GoToStart();
         view.cullingMask = normal;

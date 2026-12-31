@@ -108,7 +108,7 @@ public class Finds : MonoBehaviour
         get
         {
             CoopLevel level = CoopLevel.Current;
-            return level.Sandbox.Running || level.Roulette.Running || level.Race.Running || level.Simon.Running || level.Night.Running || level.Vote.Running;
+            return level.Sandbox.Running || level.Roulette.Running || level.Race.Running || level.Simon.Running || level.Night.Running || level.Survival.Running || level.Vote.Running;
         }
     }
 

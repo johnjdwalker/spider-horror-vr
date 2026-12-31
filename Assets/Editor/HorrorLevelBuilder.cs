@@ -291,7 +291,7 @@ public static partial class HorrorLevelBuilder
         GameObject sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         Mesh round = sphere.GetComponent<MeshFilter>().sharedMesh;
         Object.DestroyImmediate(sphere);
-        Assign(game.gameObject.AddComponent<CoopLevel>(), ("game", game), ("chaser", chaser), ("level", level), ("toxic", materials["LiquidGreen"]), ("ball", round), ("lever", modeWall), ("spider", stalker), ("ghost", ghost), ("mannequin", mannequin), ("monster", monster), ("rip", rip), ("petModel", MakePet()), ("vote", MakeVoteRoom(monster, camera.transform)), ("roulette", MakeRouletteRoom(camera.transform)), ("sandbox", MakeSandbox(monster, camera.transform, leftHand, rightHand)), ("race", MakeRace(camera.transform, leftHand, rightHand, flashlight, playerBody)), ("simon", MakeSimonRoom(camera.transform)), ("night", MakeNightRoom(camera.transform, flashlight)), ("finds", MakeFinds(camera.transform, leftHand, rightHand)), ("flashlight", flashlight), ("body", playerBody), ("rig", rig.transform),
+        Assign(game.gameObject.AddComponent<CoopLevel>(), ("game", game), ("chaser", chaser), ("level", level), ("toxic", materials["LiquidGreen"]), ("ball", round), ("lever", modeWall), ("spider", stalker), ("ghost", ghost), ("mannequin", mannequin), ("monster", monster), ("rip", rip), ("petModel", MakePet()), ("vote", MakeVoteRoom(monster, camera.transform)), ("roulette", MakeRouletteRoom(camera.transform)), ("sandbox", MakeSandbox(monster, camera.transform, leftHand, rightHand)), ("race", MakeRace(camera.transform, leftHand, rightHand, flashlight, playerBody)), ("simon", MakeSimonRoom(camera.transform)), ("night", MakeNightRoom(camera.transform, flashlight)), ("survival", MakeSurvival(camera.transform, leftHand, rightHand)), ("ownerGun", MakeOwnerGun(monster, rightHand)), ("finds", MakeFinds(camera.transform, leftHand, rightHand)), ("flashlight", flashlight), ("body", playerBody), ("rig", rig.transform),
             ("eyes", camera.transform), ("leftHand", leftHand), ("rightHand", rightHand), ("friend", MakeFriend()));
         PlaceGenerators();
         PlaceLeaderboards();
@@ -1430,6 +1430,21 @@ public static partial class HorrorLevelBuilder
         data.ApplyModifiedPropertiesWithoutUndo();
         hammer.SetActive(false);
         return tool;
+    }
+
+    /// <summary>The same revolver as in the sandbox, for the owner's mod menu.</summary>
+    static OwnerGun MakeOwnerGun(MonsterMode monster, Transform rightHand)
+    {
+        Transform rack = new GameObject("Owner's Revolver").transform;
+        rack.SetParent(level, false);
+        Transform revolver = MakeRevolver(rack, out _, out _);
+        revolver.localScale = Vector3.one * 0.62f;
+        Light flash = MakeLight("Flash", LightType.Point, new Color(1f, 0.75f, 0.35f), 14f, 7f, rack, Vector3.zero);
+        flash.enabled = false;
+        var gun = game.gameObject.AddComponent<OwnerGun>();
+        Assign(gun, ("game", game), ("monster", monster), ("rightHand", rightHand), ("gun", revolver.gameObject), ("flash", flash));
+        revolver.gameObject.SetActive(false);
+        return gun;
     }
 
     static MonsterHammer MakeMonsterHammer(Transform eyes, Stalker stalker, Ghost ghost)

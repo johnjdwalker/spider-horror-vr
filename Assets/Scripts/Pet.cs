@@ -417,7 +417,7 @@ public class Pet : MonoBehaviour
     bool SeesAMonster()
     {
         CoopLevel level = CoopLevel.Current;
-        if (MapVote.IsInRoom(eyes.position) || level.Roulette.Running || level.Sandbox.Running || level.Race.Running || level.Simon.Running || level.Night.Running || level.Spider.IsSafe(eyes.position)) return false;
+        if (MapVote.IsInRoom(eyes.position) || level.Roulette.Running || level.Sandbox.Running || level.Race.Running || level.Simon.Running || level.Night.Running || level.Survival.Running || level.Spider.IsSafe(eyes.position)) return false;
         bool Near(Vector3 monster) => Vector3.Distance(monster, eyes.position) < SeesMonster && level.IsClear(eyes.position, monster);
         if (!level.Spider.IsGone && level.Spider.IsHunting && Near(level.Spider.Middle)) return true;
         if (level.Ghost.IsHere && Near(level.Ghost.Middle)) return true;

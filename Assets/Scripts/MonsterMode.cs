@@ -146,7 +146,7 @@ public class MonsterMode : MonoBehaviour
     public void Press()
     {
         if (Box.Running) return;
-        if (CoopLevel.Current.Race.Running || CoopLevel.Current.Simon.Running || CoopLevel.Current.Night.Running)
+        if (CoopLevel.Current.Race.Running || CoopLevel.Current.Simon.Running || CoopLevel.Current.Night.Running || CoopLevel.Current.Survival.Running)
         {
             game.Tell("Leave this game mode first");
             return;

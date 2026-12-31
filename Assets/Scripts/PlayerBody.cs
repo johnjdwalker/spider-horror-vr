@@ -524,7 +524,7 @@ public class PlayerBody : MonoBehaviour
         // Fit the body to the player's standing height, so that ducking bends the knees.
         if (!seated) tallest = Mathf.Max(tallest, eyes.position.y - Floor);
         size = seated ? 1f : Mathf.Clamp(tallest / EyeHeight, 0.7f, 1.2f);
-        if (!isFriend) GunInRight = Table != null ? Table.GunHand == 2 : CoopLevel.Current != null && CoopLevel.Current.Sandbox.GunOut;
+        if (!isFriend) GunInRight = Table != null ? Table.GunHand == 2 : CoopLevel.Current != null && (CoopLevel.Current.Sandbox.GunOut || CoopLevel.Current.OwnerGun.IsOut);
 
         // The body turns once the head has turned far enough, and settles behind it while walking.
         float headYaw = HeadYaw();

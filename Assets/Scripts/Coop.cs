@@ -29,14 +29,14 @@ public class Coop : MonoBehaviour
     // No lobby is private to the service, because a private one may not let a friend who left come back.
     // The game only lists the ones that carry the public mark.
     // Goes up when the level or the messages change, so that two different versions of the game can't end up in one lobby.
-    const int Rules = 11;
+    const int Rules = 12;
     const string PublicMark = "public", MapMark = "map", ModeMark = "mode";
     const int MostListed = 8;
     const string Region = "us-central1"; // left out, every region gets measured first, which took a minute
 
-    enum Say : byte { Pose, Spider, Welcome, Taken, Caught, Escaped, Mod, Ban, Banned, Left, GiveRole, Roles, Voice, Monster, Rip, Map, Vote, Roulette, Shoot, Break, Lever, MonsterWon, Bite, Expose, Race, Finish, Simon, SimonOut, MyRole, Night, NightDo, Saved, Door }
+    enum Say : byte { Pose, Spider, Welcome, Taken, Caught, Escaped, Mod, Ban, Banned, Left, GiveRole, Roles, Voice, Monster, Rip, Map, Vote, Roulette, Shoot, Break, Lever, MonsterWon, Bite, Expose, Race, Finish, Simon, SimonOut, MyRole, Night, NightDo, Saved, Door, Island, Beasts, Block, SurvivalHit, SurvivalKill, SurvivalHurt, OwnerShot }
     /// <summary>What a lobby is for. All but the first two play their own rounds and pick their own place.</summary>
-    public enum Kind { Normal, Monsters, Roulette, Sandbox, SimonSays, Racing, NightGuard }
+    public enum Kind { Normal, Monsters, Roulette, Sandbox, SimonSays, Racing, NightGuard, Survival }
     /// <summary>What a player may do. Each one can do everything the ones before it can.</summary>
     public enum Role : byte { Player, Moderator, CoOwner, Owner }
     public enum Mod : byte { Freeze, SpiderSize, BanSpider, Vanish, Return, BanGhost, VanishGhost, ReturnGhost, BanChaser, VanishChaser, ReturnChaser, BanMannequin, VanishMannequin, ReturnMannequin }
@@ -76,6 +76,7 @@ public class Coop : MonoBehaviour
     public static bool InSandbox => Playing == Kind.Sandbox;
     public static bool InSimon => Playing == Kind.SimonSays;
     public static bool InNight => Playing == Kind.NightGuard;
+    public static bool InSurvival => Playing == Kind.Survival;
     public static bool InRace => Playing == Kind.Racing;
     public static bool HasOwnMode => Playing != Kind.Normal;
     static Kind Playing { get; set; }
@@ -176,6 +177,7 @@ public class Coop : MonoBehaviour
         Kind.SimonSays => "Simon Says",
         Kind.Racing => "Racing",
         Kind.NightGuard => "Night Guard",
+        Kind.Survival => "Survival",
         _ => "Normal",
     };
 
@@ -554,6 +556,7 @@ public class Coop : MonoBehaviour
         if (level.Race.Running && InRace) Send(Say.Race, level.Race.Write, who);
         if (level.Simon.Running && InSimon) Send(Say.Simon, level.Simon.Write, who);
         if (level.Night.Running && InNight) Send(Say.Night, level.Night.Write, who);
+        if (level.Survival.Running && InSurvival) foreach (Action<BinaryWriter> part in level.Survival.Whole()) Send(Say.Island, part, who);
         level.Game.Tell($"{NameOf(who)} joined");
     }
 
@@ -741,6 +744,20 @@ public class Coop : MonoBehaviour
     public static void TellNight() => instance.SendToGuests(Say.Night, instance.level.Night.Write);
     public static void SendNight(byte what) => instance.Send(Say.NightDo, w => w.Write(what), NetworkManager.ServerClientId);
 
+    // ---------- Survival. The host has the island, and the last word about every block ----------
+
+    public static void TellSurvival()
+    {
+        if (IsHost) foreach (Action<BinaryWriter> part in instance.level.Survival.Whole()) instance.SendToGuests(Say.Island, part);
+    }
+
+    public static void TellBeasts() => instance.SendToGuests(Say.Beasts, instance.level.Survival.WriteBeasts, sure: false);
+    public static void TellBlock(ushort index, byte to, long who) => instance.SendToGuests(Say.Block, w => { w.Write(index); w.Write(to); w.Write(who); });
+    public static void AskBlock(ushort index, byte to) => instance.Send(Say.Block, w => { w.Write(index); w.Write(to); }, NetworkManager.ServerClientId);
+    public static void SendSurvivalHit(byte beast, byte power) => instance.Send(Say.SurvivalHit, w => { w.Write(beast); w.Write(power); }, NetworkManager.ServerClientId);
+    public static void TellSurvivalKill(ulong who) => instance.Send(Say.SurvivalKill, w => { }, who);
+    public static void TellSurvivalHurt(ulong who, float harm) => instance.Send(Say.SurvivalHurt, w => w.Write(harm), who);
+
     // ---------- The health heart ----------
 
     /// <summary>The same on everyone's headset, and another one each round.</summary>
@@ -811,8 +828,42 @@ public class Coop : MonoBehaviour
         if (network != null && network.IsHost && network.ConnectedClientsIds.Contains(who)) network.DisconnectClient(who);
     }
 
-    /// <summary>Moderators can't ban each other or anyone above them.</summary>
-    static bool MayBan(Role by, Role who) => by >= Role.Moderator && by > who;
+    /// <summary>Only the owner has the ban hammer.</summary>
+    static bool MayBan(Role by, Role who) => by == Role.Owner && by > who;
+
+    /// <summary>What it takes to do this to everyone's monsters.</summary>
+    static Role Needs(Mod what) => what switch
+    {
+        Mod.Vanish or Mod.VanishGhost or Mod.VanishChaser or Mod.VanishMannequin => Role.Moderator, // the monster hammer
+        Mod.Freeze or Mod.SpiderSize => Role.CoOwner,
+        _ => Role.Owner,
+    };
+
+    // ---------- The owner's revolver ----------
+
+    const ulong NoOne = ulong.MaxValue;
+
+    /// <summary>The owner fired, and maybe hit someone. The host passes it on, so that everyone hears it.</summary>
+    public static void OwnerShoots(RemotePlayer hit)
+    {
+        ulong target = hit == null ? NoOne : hit.Id;
+        if (IsHost && MyRole != Role.Owner) return;
+        if (IsHost) instance.PassShot(LocalId, target);
+        else instance.Send(Say.OwnerShot, w => { w.Write(LocalId); w.Write(target); }, NetworkManager.ServerClientId);
+    }
+
+    void PassShot(ulong shooter, ulong target)
+    {
+        SendToGuests(Say.OwnerShot, w => { w.Write(shooter); w.Write(target); });
+        ShotHere(shooter, target);
+    }
+
+    void ShotHere(ulong shooter, ulong target)
+    {
+        if (shooter == network.LocalClientId) return;
+        level.OwnerGun.Heard(shooter);
+        if (target == network.LocalClientId && !level.Roulette.Running && !level.Race.Running) level.Game.CaughtTogether("THE OWNER SHOT YOU");
+    }
 
     // ---------- Roles. Only the owner gives them ----------
 
@@ -978,6 +1029,7 @@ public class Coop : MonoBehaviour
         if (IsHost && InRoulette && level != null && !betweenRounds) level.Roulette.HostTick();
         if (IsHost && InRace && level != null && !betweenRounds) level.Race.HostTick();
         if (IsHost && InNight && level != null && !betweenRounds) level.Night.HostTick();
+        if (IsHost && InSurvival && level != null && !betweenRounds) level.Survival.HostTick();
         if (IsHost && InSimon && level != null && !betweenRounds) level.Simon.HostTick();
         if (!Online || level == null || Time.unscaledTime < nextSend) return;
         nextSend = Time.unscaledTime + (PlayerCount >= Crowd ? SendEveryInCrowd : SendEvery);
@@ -1001,7 +1053,7 @@ public class Coop : MonoBehaviour
         payload.ReadValueSafe(out byte[] message);
         if (message.Length == 0) return;
         if (Ready && waiting.Count == 0) Read(sender, message);
-        else if ((Say)message[0] != Say.Pose && (Say)message[0] != Say.Spider && (Say)message[0] != Say.Voice) waiting.Add((sender, message));
+        else if ((Say)message[0] != Say.Pose && (Say)message[0] != Say.Spider && (Say)message[0] != Say.Voice && (Say)message[0] != Say.Beasts) waiting.Add((sender, message));
     }
 
     /// <summary>The level is there, and we are really in the lobby. The host's first words can come before we know that ourselves.</summary>
@@ -1092,6 +1144,27 @@ public class Coop : MonoBehaviour
             case Say.NightDo:
                 if (host && !level.Night.IsOutOfIt((long)sender)) level.Night.Pressed((NightShift.Do)r.ReadByte());
                 break;
+            case Say.Island:
+                if (!host && fromHost) level.Survival.Read(r);
+                break;
+            case Say.Beasts:
+                if (!host && fromHost) level.Survival.ReadBeasts(r);
+                break;
+            case Say.Block:
+                ushort block = r.ReadUInt16();
+                byte becomes = r.ReadByte();
+                if (host) level.Survival.Wants((long)sender, block, becomes);
+                else if (fromHost) level.Survival.Became(block, becomes, r.ReadInt64());
+                break;
+            case Say.SurvivalHit:
+                if (host) level.Survival.Hit((long)sender, r.ReadByte(), r.ReadByte());
+                break;
+            case Say.SurvivalKill:
+                if (!host && fromHost && level.Survival.Running) level.Survival.Killed();
+                break;
+            case Say.SurvivalHurt:
+                if (!host && fromHost) level.Survival.Hurt(r.ReadSingle());
+                break;
             case Say.Saved:
                 ulong saved = r.ReadUInt64();
                 if (host && saved != sender) return;
@@ -1157,8 +1230,12 @@ public class Coop : MonoBehaviour
                 break;
             case Say.Mod:
                 var wanted = (Mod)r.ReadByte();
-                bool hammers = wanted == Mod.BanSpider || wanted == Mod.Vanish || wanted == Mod.BanGhost || wanted == Mod.VanishGhost || wanted == Mod.BanChaser || wanted == Mod.VanishChaser;
-                if (host && RoleOf(sender) >= (hammers ? Role.Moderator : Role.CoOwner)) level.Apply(wanted, r.ReadSingle());
+                if (host && RoleOf(sender) >= Needs(wanted)) level.Apply(wanted, r.ReadSingle());
+                break;
+            case Say.OwnerShot:
+                ulong shooter = r.ReadUInt64(), struck = r.ReadUInt64();
+                if (host && RoleOf(sender) == Role.Owner) PassShot(sender, struck);
+                else if (!host && fromHost) ShotHere(shooter, struck);
                 break;
             case Say.Ban:
                 ulong target = r.ReadUInt64();
@@ -1187,7 +1264,7 @@ public class Coop : MonoBehaviour
             case Say.Door:
                 ulong went = r.ReadUInt64();
                 if (host && went != sender) return;
-                var door = (Kind)Mathf.Min(r.ReadByte(), (byte)Kind.NightGuard);
+                var door = (Kind)Mathf.Min(r.ReadByte(), (byte)Kind.Survival);
                 string behind = r.ReadString();
                 if (behind.Length != 4 || !behind.All(char.IsDigit)) return;
                 invites[door] = (behind, Time.realtimeSinceStartup);

@@ -23,6 +23,8 @@ public class CoopLevel : MonoBehaviour
     [SerializeField] Race race;
     [SerializeField] SimonSays simon;
     [SerializeField] NightShift night;
+    [SerializeField] Survival survival;
+    [SerializeField] OwnerGun ownerGun;
     [SerializeField] Finds finds;
     [SerializeField] Transform rig, eyes, leftHand, rightHand;
     [Tooltip("A friend's body, switched off. Each friend gets a copy.")]
@@ -95,6 +97,8 @@ public class CoopLevel : MonoBehaviour
     public Race Race => race;
     public SimonSays Simon => simon;
     public NightShift Night => night;
+    public Survival Survival => survival;
+    public OwnerGun OwnerGun => ownerGun;
     public Finds Finds => finds;
 
     /// <summary>Someone's health heart brought them back. The monsters are far away again, and leave everyone alone for a moment. Only the host's game does this.</summary>
@@ -254,7 +258,7 @@ public class CoopLevel : MonoBehaviour
     {
         var pose = new PlayerPose
         {
-            Floor = MyFloor, GunHand = sandbox.GunOut ? (byte)2 : roulette.GunHand,
+            Floor = MyFloor, GunHand = sandbox.GunOut || ownerGun.IsOut ? (byte)2 : roulette.GunHand,
             Head = eyes.position, HeadTurn = eyes.rotation,
             Left = leftHand.position, LeftTurn = leftHand.rotation,
             Right = rightHand.position, RightTurn = rightHand.rotation,
@@ -264,7 +268,7 @@ public class CoopLevel : MonoBehaviour
             Beam = PlayerProgress.Beam.Chosen, Gloves = PlayerProgress.Gloves.Chosen, Jacket = PlayerProgress.Jacket.Chosen,
             Hat = PlayerProgress.Hat.Chosen, Watch = PlayerProgress.Watch.Chosen, Gun = PlayerProgress.Gun.Chosen, Skin = PlayerProgress.Monster.Chosen,
             Hoodie = PlayerProgress.Hoodie.Chosen, Pants = PlayerProgress.Pants.Chosen, Shoes = PlayerProgress.Shoes.Chosen,
-            Kind = (byte)(sandbox.GunOut ? sandbox.Gun : MonsterMode.Kind), Sawing = monster.Sawing, Noise = (byte)Mathf.RoundToInt(Voice.Noise * 100f), Copies = monster.Copying,
+            Kind = (byte)(sandbox.GunOut ? sandbox.Gun : ownerGun.IsOut ? Sandbox.Revolver : MonsterMode.Kind), Sawing = monster.Sawing, Noise = (byte)Mathf.RoundToInt(Voice.Noise * 100f), Copies = monster.Copying,
         };
         if (myPet != null) myPet.Write(pose);
         if (race.Riding) race.Fill(pose);

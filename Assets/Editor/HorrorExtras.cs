@@ -411,6 +411,7 @@ public static partial class HorrorLevelBuilder
         ModeDoor("SIMON SAYS", Coop.Kind.SimonSays, new Vector3(12.3f, 0f, -33.45f), 90f, "PadYellow", new Color(1f, 0.8f, 0.25f), pale);
         ModeDoor("RACING", Coop.Kind.Racing, new Vector3(15.3f, 0f, -33.45f), 90f, "Lamp", new Color(1f, 0.95f, 0.85f), pale);
         ModeDoor("NIGHT GUARD", Coop.Kind.NightGuard, new Vector3(12.3f, 0f, -28.95f), 270f, "LiquidPink", new Color(1f, 0.3f, 0.65f), pale);
+        ModeDoor("SURVIVAL", Coop.Kind.Survival, new Vector3(15.3f, 0f, -28.95f), 270f, "Lamp", new Color(1f, 0.6f, 0.3f), pale);
         const string how = "Walk in to join a lobby, or make your own\n<size=48>To play alone, press X and pick Game modes</size>";
         WallText(how, level, new Vector3(18.78f, 3.05f, -31.2f), Vector3.right, 0.02f, pale);
         WallText(how, level, new Vector3(12.3f, 3.05f, -33.78f), Vector3.back, 0.022f, pale);

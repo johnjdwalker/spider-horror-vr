@@ -200,7 +200,7 @@ public class RemotePlayer : MonoBehaviour
         if (IsBot && !copies) nameTag.text = "";
         else if (IsBeast) nameTag.text = $"{name}\n<color=#ff2a1a>MONSTER</color>";
         else if (role == Coop.Role.Player) nameTag.text = name;
-        else nameTag.text = $"{(role == Coop.Role.Owner ? Rainbow("OWNER") : Coop.RoleName(role))}\n{name}";
+        else nameTag.text = $"{Rainbow(Coop.RoleName(role))}\n{name}";
     }
 
     /// <summary>Only the closest flashlights are drawn. The others still work on the monsters.</summary>

@@ -54,7 +54,7 @@ public class PlayerMenu : MonoBehaviour
     readonly Page main = new Page(), looks = new Page { Title = "MY LOOKS" }, mods = new Page { Title = "MOD MENU" }, teleport = new Page { Title = "TELEPORT" }, monsters = new Page { Title = "MONSTERS" }, players = new Page { Title = "PLAYERS" }, code = new Page { Title = "ENTER A CODE" },
         maps = new Page { Title = "PICK A MAP" }, monster = new Page { Title = "BE THE MONSTER" }, roulette = new Page { Title = "RUSSIAN ROULETTE" }, sandbox = new Page { Title = "SANDBOX" }, tools = new Page { Title = "SANDBOX" }, guns = new Page { Title = "GUNS" }, beasts = new Page { Title = "TURN INTO A MONSTER" },
         friends = new Page { Title = "PLAY ONLINE" }, join = new Page { Title = "JOIN A LOBBY" },
-        modes = new Page { Title = "GAME MODES" }, simon = new Page { Title = "SIMON SAYS" }, simonNow = new Page { Title = "SIMON SAYS" }, nightGuard = new Page { Title = "NIGHT GUARD\nStay alive in the old playhouse until 6 AM" }, nightNow = new Page { Title = "NIGHT GUARD" }, racing = new Page { Title = "RACING\n5 laps in under 10 minutes: pick 1 of 3 cosmetics" }, racingNow = new Page { Title = "RACING" }, board = new Page { Note = () => $"{Leaderboard.Title}\n{Leaderboard.Lines()}" },
+        modes = new Page { Title = "GAME MODES" }, simon = new Page { Title = "SIMON SAYS" }, simonNow = new Page { Title = "SIMON SAYS" }, nightGuard = new Page { Title = "NIGHT GUARD\nStay alive in the old playhouse until 6 AM" }, nightNow = new Page { Title = "NIGHT GUARD" }, survival = new Page { Title = "SURVIVAL\nDig, build and make it through the night" }, survivalNow = new Page { Title = "SURVIVAL" }, making = new Page { Title = "MAKE THINGS" }, racing = new Page { Title = "RACING\n5 laps in under 10 minutes: pick 1 of 3 cosmetics" }, racingNow = new Page { Title = "RACING" }, board = new Page { Note = () => $"{Leaderboard.Title}\n{Leaderboard.Lines()}" },
         servers = new Page { Title = "PUBLIC SERVERS" }, mutes = new Page { Title = "MUTE PLAYERS" };
     readonly int[] digits = new int[4], lobbyDigits = new int[4];
     Page page;
@@ -134,7 +134,7 @@ public class PlayerMenu : MonoBehaviour
             int map = i;
             maps.Add(() => $"{GameMap.Names[map]}{(map == GameMap.Current ? "   (you are here)" : "")}", () => { if (!InTheWay()) GameMap.Choose(map); });
         }
-        maps.Add(() => Coop.InSandbox || Coop.InSimon || Coop.InRace || Coop.InNight ? "There are no other maps in this game mode" : Coop.InRoulette ? "There are no maps in Russian roulette" : Coop.InMonsterServer ? "The vote picks the map here" : Coop.IsGuest ? "The host of the lobby picks the map" : "Back", () => Open(main));
+        maps.Add(() => Coop.InSandbox || Coop.InSimon || Coop.InRace || Coop.InNight || Coop.InSurvival ? "There are no other maps in this game mode" : Coop.InRoulette ? "There are no maps in Russian roulette" : Coop.InMonsterServer ? "The vote picks the map here" : Coop.IsGuest ? "The host of the lobby picks the map" : "Back", () => Open(main));
         main.Add("Game modes", () => Open(modes));
         main.Add("Leaderboard", () => Open(board));
         board.Add("Back", () => Open(main));
@@ -166,6 +166,8 @@ public class PlayerMenu : MonoBehaviour
         AddMode(nightGuard, "Night guard", Coop.Kind.NightGuard, NightShift.PlayAlone);
         nightGuard.Add(() => $"Bots when you play alone: {NightShift.Bots}", () => NightShift.Bots = (NightShift.Bots + 1) % (NightShift.MostBots + 1));
         nightGuard.Add("Back", () => Open(modes));
+        AddMode(survival, "Survival", Coop.Kind.Survival, Survival.PlayAlone);
+        survival.Add("Back", () => Open(modes));
         modes.Add("Back", () => Open(main));
         void Inside(Page now)
         {
@@ -180,6 +182,19 @@ public class PlayerMenu : MonoBehaviour
         Inside(simonNow);
         nightNow.Add(() => Coop.Online ? $"{Coop.PlayerCount} of {Coop.Size} players are here" : $"Bots from the next night on: {NightShift.Bots}", () => { if (!Coop.Online) NightShift.Bots = (NightShift.Bots + 1) % (NightShift.MostBots + 1); });
         Inside(nightNow);
+        Survival island = CoopLevel.Current.Survival;
+        survivalNow.Add("MAKE THINGS", () => Open(making));
+        survivalNow.Add(() => $"Eat an apple   ({island.Has(BlockWorld.Apple)})", () => island.Eat());
+        Inside(survivalNow);
+        survivalNow.Add(() => island.NewLabel, island.AskNew);
+        making.Add(() => island.ToolLabel(false), () => island.MakeTool(false));
+        making.Add(() => island.ToolLabel(true), () => island.MakeTool(true));
+        for (int i = 0; i < Survival.Recipes.Length; i++)
+        {
+            int recipe = i;
+            making.Add(() => island.RecipeLabel(recipe), () => island.Make(recipe));
+        }
+        making.Add("Back", () => Open(survivalNow));
 
         tools.Add(() => $"Spawn NPC   ({box.Count} of {Sandbox.MostNpcs})", box.Spawn);
         tools.Add(() => $"Guns: {Sandbox.Guns[box.Gun]}", () => Open(guns));
@@ -229,7 +244,7 @@ public class PlayerMenu : MonoBehaviour
             if (Coop.Online) game.Tell("You are in a lobby\nLeave it first");
             return !Coop.Online;
         }
-        modes.Add(name, () => Open(CoopLevel.Current.Race.Running && kind == Coop.Kind.Racing ? racingNow : CoopLevel.Current.Simon.Running && kind == Coop.Kind.SimonSays ? simonNow : CoopLevel.Current.Night.Running && kind == Coop.Kind.NightGuard ? nightNow : page));
+        modes.Add(name, () => Open(CoopLevel.Current.Race.Running && kind == Coop.Kind.Racing ? racingNow : CoopLevel.Current.Simon.Running && kind == Coop.Kind.SimonSays ? simonNow : CoopLevel.Current.Night.Running && kind == Coop.Kind.NightGuard ? nightNow : CoopLevel.Current.Survival.Running && kind == Coop.Kind.Survival ? survivalNow : page));
         page.Add("Play alone", () => { if (Free()) alone(); });
         page.Add("Make a public lobby", () => { if (Free()) { Open(friends); Coop.StartLobby(true, kind); } });
         page.Add("Join any public lobby", () => { if (Free()) { Open(friends); Coop.JoinAnyServer(kind); } });
@@ -238,7 +253,7 @@ public class PlayerMenu : MonoBehaviour
     /// <summary>Another game mode is going on.</summary>
     bool InTheWay()
     {
-        bool busy = CoopLevel.Current.Race.Running || CoopLevel.Current.Simon.Running || CoopLevel.Current.Night.Running;
+        bool busy = CoopLevel.Current.Race.Running || CoopLevel.Current.Simon.Running || CoopLevel.Current.Night.Running || CoopLevel.Current.Survival.Running;
         if (busy) game.Tell("Leave this game mode first");
         return busy;
     }
@@ -260,13 +275,14 @@ public class PlayerMenu : MonoBehaviour
 
     void AddMods()
     {
-        // Moderators only get the hammers. Co-owners get everything but choosing who has which role.
-        const Coop.Role all = Coop.Role.CoOwner;
+        // Moderators get super speed and the monster hammer. Co-owners get all but what only the owner has: the ban hammer, the revolver,
+        // calling monsters, giving fuses, generators and bones, and choosing who has which role.
+        const Coop.Role all = Coop.Role.CoOwner, mine = Coop.Role.Owner;
         main.Add("MOD MENU", () => Open(mods), Coop.Role.Moderator);
         mods.Add("Players: moderators and co-owners", () => { ListPlayers(); Open(players); }, Coop.Role.Owner);
         mods.Add(() => $"Fly: {OnOff(walking.enableFly)}", () => { walking.enableFly = !walking.enableFly; SetSpeed(); }, all);
         mods.Add("Teleport", () => Open(teleport), all);
-        mods.Add(() => $"Super speed: {OnOff(fast)}", () => { fast = !fast; SetSpeed(); }, all);
+        mods.Add(() => $"Super speed: {OnOff(fast)}", () => { fast = !fast; SetSpeed(); }, Coop.Role.Moderator);
         mods.Add(() => $"Night vision: {OnOff(nightVision)}", () =>
         {
             SetNightVision(!nightVision);
@@ -279,7 +295,7 @@ public class PlayerMenu : MonoBehaviour
         AddMonster("Mannequin", CoopLevel.Current.Mannequin);
         Chaser chaser = CoopLevel.Current.Chaser;
         if (chaser != null) AddMonster(chaser.Title, chaser);
-        monsters.Add("Call the Stalker now", ghost.BringBack);
+        monsters.Add("Call the Stalker now", ghost.BringBack, mine);
         monsters.Add(() => $"Spider size: {SpiderSizes[spiderScale].name}", () =>
         {
             spiderScale = (spiderScale + 1) % SpiderSizes.Length;
@@ -287,12 +303,13 @@ public class PlayerMenu : MonoBehaviour
         });
         monsters.Add("Back", () => Open(mods));
         mods.Add(() => $"Endless flashlight: {OnOff(flashlight.Endless)}", () => flashlight.Endless = !flashlight.Endless, all);
-        AddHammer("Ban hammer", hammer);
-        AddHammer("Monster hammer", monsterHammer);
+        AddHammer("Ban hammer", hammer, mine);
+        AddHammer("Monster hammer", monsterHammer, Coop.Role.Moderator);
+        mods.Add(() => $"Revolver: {OnOff(CoopLevel.Current.OwnerGun.Wanted)}", CoopLevel.Current.OwnerGun.Switch, mine);
         mods.Add(() => $"Unban everyone ({Coop.BannedCount})", Coop.UnbanEveryone, Coop.Role.Owner);
-        mods.Add("Give me a fuse", game.GiveFuse, all);
-        mods.Add("Start a generator", game.GiveGenerator, all);
-        if (game.BonesNeeded > 0) mods.Add("Give me a bone", game.GiveBone, all);
+        mods.Add("Give me a fuse", game.GiveFuse, mine);
+        mods.Add("Give me a generator", game.GiveGenerator, mine);
+        if (game.BonesNeeded > 0) mods.Add("Give me a bone", game.GiveBone, mine);
         mods.Add("Back", () => Open(main));
 
         foreach (Transform place in places) teleport.Add(place.name, () => { if (!InTheWay()) HorrorGame.MovePlayer(place.position); });
@@ -361,13 +378,15 @@ public class PlayerMenu : MonoBehaviour
         {
             if (now < Coop.Role.CoOwner)
             {
-                walking.enableFly = fast = flashlight.Endless = stalker.CannotSeePlayer = false;
+                walking.enableFly = flashlight.Endless = stalker.CannotSeePlayer = false;
                 SetSpeed();
                 if (nightVision) SetNightVision(false);
+                hammer.PutAway();
             }
             if (now < Coop.Role.Moderator)
             {
-                hammer.PutAway();
+                fast = false;
+                SetSpeed();
                 monsterHammer.PutAway();
             }
         }
@@ -376,10 +395,14 @@ public class PlayerMenu : MonoBehaviour
     }
 
     void AddMonster(string name, IMonster monster) =>
-        monsters.Add(() => monster.IsGone ? $"Bring the {name} back" : $"Remove the {name}", () => { if (monster.IsGone) monster.BringBack(); else monster.Vanish(); });
+        monsters.Add(() => !monster.IsGone ? $"Remove the {name}" : Coop.MyRole == Coop.Role.Owner ? $"Bring the {name} back" : $"The {name} is gone", () =>
+        {
+            if (!monster.IsGone) monster.Vanish();
+            else if (Coop.MyRole == Coop.Role.Owner) monster.BringBack();
+        });
 
-    void AddHammer(string name, OwnerHammer tool) =>
-        mods.Add(() => $"{name}: {OnOff(tool.IsOut)}", () => { if (tool.IsOut) tool.PutAway(); else tool.TakeOut(); });
+    void AddHammer(string name, OwnerHammer tool, Coop.Role only) =>
+        mods.Add(() => $"{name}: {OnOff(tool.IsOut)}", () => { if (tool.IsOut) tool.PutAway(); else tool.TakeOut(); }, only);
 
     void Update()
     {
@@ -390,7 +413,7 @@ public class PlayerMenu : MonoBehaviour
         {
             panel.SetActive(!panel.activeSelf);
             // While playing one of the modes, "Leave lobby" is right there.
-            Open(CoopLevel.Current.Sandbox.Running ? tools : CoopLevel.Current.Race.Running ? racingNow : CoopLevel.Current.Simon.Running ? simonNow : CoopLevel.Current.Night.Running ? nightNow : Coop.InRoulette ? roulette : Coop.InMonsterServer || Coop.Online && (Coop.MonsterId >= 0 || CoopLevel.Current.Vote.Running) ? monster : main);
+            Open(CoopLevel.Current.Sandbox.Running ? tools : CoopLevel.Current.Race.Running ? racingNow : CoopLevel.Current.Simon.Running ? simonNow : CoopLevel.Current.Night.Running ? nightNow : CoopLevel.Current.Survival.Running ? survivalNow : Coop.InRoulette ? roulette : Coop.InMonsterServer || Coop.Online && (Coop.MonsterId >= 0 || CoopLevel.Current.Vote.Running) ? monster : main);
         }
         IsOpen = panel.activeSelf;
         if (!panel.activeSelf) return;
