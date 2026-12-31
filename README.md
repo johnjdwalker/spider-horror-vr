@@ -97,7 +97,7 @@ The exit needs power. On every map you need **4 fuses** and **4 generators**:
 - **Cosmetics room:** a small doorway next to the black lockers. Hoodies, pants, sneakers, hats, watches, revolver looks, monster looks and pets are on show. Each needs a level; press **GET** when you have it.
 - **Soldier gear and the gorilla hoodie:** on the stands behind the pets. A camouflage jacket with a vest, camouflage pants and a combat helmet, and a hoodie with a green gorilla in a VR headset on it.
 - **Your locker:** open it with the grip button to see everything you got, and put it on or take it off.
-- **The lever** between the desk and the bed opens a wall. Behind it is the game modes room, with doors to **Russian roulette**, **Be the Monster**, **Sandbox**, **Simon Says**, **Racing** and **Night Guard**. The sign on a door says **JOIN** when there is a lobby with room, and shows it first when somebody from your server made it. Walk in and you join it. If there is none, you make your own. It works while you are in a server too.
+- **The lever** between the desk and the bed opens a wall. Behind it is the game modes room, with doors to **Russian roulette**, **Be the Monster**, **Sandbox**, **Simon Says**, **Racing**, **Night Guard** and **Survival**. The sign on a door says **JOIN** when there is a lobby with room, and shows it first when somebody from your server made it. Walk in and you join it. If there is none, you make your own. It works while you are in a server too.
 - **Bottles and mugs** break when you throw them, and leave a bubbling green toxic puddle that slows monsters down.
 
 ## Walk or move like Gorilla Tag
@@ -120,7 +120,7 @@ Your friends see all of it. When it sees a monster it gets scared and holds on t
 
 ## Game modes
 
-Press **left X** and choose **Game modes** to find them all: **Be the Monster**, **Russian roulette**, **Sandbox**, **Simon Says**, **Racing** and **Night Guard**.
+Press **left X** and choose **Game modes** to find them all: **Be the Monster**, **Russian roulette**, **Sandbox**, **Simon Says**, **Racing**, **Night Guard** and **Survival**.
 
 ## Night Guard
 
@@ -132,6 +132,19 @@ You are the guard in an old playhouse, with friends or with bots, and three brok
 - **Power:** turn the crank on the left wall. Without power the doors open and the lights go out.
 
 If one gets you, you watch the rest of the night from the break room. When everybody is out, you try that night again. With one or two players, bots take the other jobs. When you play alone you pick how many bots you want, from 0 to 3.
+
+## Survival
+
+You wake up at a campfire on an island made of blocks. By day you dig, build and make tools. At night things come out of the ground. Choose **Survival**, then **Play alone**, **Make a public lobby** or **Join any public lobby**, or walk through its door.
+
+- **Dig:** point your right hand at a block and hold the **right trigger**. Wood and dirt come off by hand. For stone and coal you need a wood pickaxe, for iron a stone one, and for ember an iron one.
+- **Build:** **right grip** puts down what you're holding. **Left grip** switches to the next thing you have.
+- **Make things:** press **left X** to make planks, torches, bricks, spikes, and better pickaxes and swords.
+- **Eat:** leaves sometimes drop an apple. Hold it and press **right grip** when you're hurt.
+- **At night** the **Hollows** dig through walls, and the **Hounds** climb over them. Wood doesn't hold them for long, stone and bricks do better. Spikes hurt them. Hit them with the right trigger, or swing at them.
+- When the sun comes up they sink back into the ground, and you get XP for every night you make it through.
+
+Your island is saved. In a lobby everybody plays on the island of the person who opened it. To begin a new one, press **Start a new island** twice in the menu.
 
 ## Racing
 
