@@ -6,6 +6,8 @@
 
 For Meta Quest 3S. Open this page in the headset's browser, tap the red button, then follow the install steps below.
 
+If that download doesn't work, there's a copy on [Gofile](https://gofile.io/d/QtSIWwNH).
+
 A VR horror game for Meta Quest 3S, made in Unity. Find four fuses in the dark, start four generators, open the exit and get out.
 
 - **The spider** can't move while your flashlight is on it.
